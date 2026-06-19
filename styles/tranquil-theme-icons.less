@@ -1,7 +1,185 @@
 @import "ui-variables";
 
+// LESS parametric mixin — compiled to hardcoded hex values per theme class.
+// Each .icon-colors() call produces a full set of color rules scoped to one theme.
+
+.icon-colors(@code, @config, @data, @graphics, @url, @gray) {
+
+  // Code — all programming languages, markup, and stylesheets
+  .tree-view .name[data-name$=".ts"]::before,
+  .tree-view .name[data-name$=".tsx"]::before,
+  .tree-view .name[data-name$=".mts"]::before,
+  .tree-view .name[data-name$=".cts"]::before,
+  .tree-view .name[data-name$=".js"]::before,
+  .tree-view .name[data-name$=".jsx"]::before,
+  .tree-view .name[data-name$=".mjs"]::before,
+  .tree-view .name[data-name$=".cjs"]::before,
+  .tree-view .name[data-name$=".py"]::before,
+  .tree-view .name[data-name$=".pyw"]::before,
+  .tree-view .name[data-name$=".ipynb"]::before,
+  .tree-view .name[data-name$=".rb"]::before,
+  .tree-view .name[data-name$=".erb"]::before,
+  .tree-view .name[data-name$=".gemspec"]::before,
+  .tree-view .name[data-name="Gemfile"]::before,
+  .tree-view .name[data-name="Rakefile"]::before,
+  .tree-view .name[data-name$=".rs"]::before,
+  .tree-view .name[data-name$=".go"]::before,
+  .tree-view .name[data-name$=".java"]::before,
+  .tree-view .name[data-name$=".kt"]::before,
+  .tree-view .name[data-name$=".kts"]::before,
+  .tree-view .name[data-name$=".c"]::before,
+  .tree-view .name[data-name$=".cpp"]::before,
+  .tree-view .name[data-name$=".cc"]::before,
+  .tree-view .name[data-name$=".h"]::before,
+  .tree-view .name[data-name$=".hpp"]::before,
+  .tree-view .name[data-name$=".sh"]::before,
+  .tree-view .name[data-name$=".bash"]::before,
+  .tree-view .name[data-name$=".zsh"]::before,
+  .tree-view .name[data-name$=".fish"]::before,
+  .tree-view .name[data-name$=".ps1"]::before,
+  .tree-view .name[data-name$=".php"]::before,
+  .tree-view .name[data-name$=".swift"]::before,
+  .tree-view .name[data-name$=".vue"]::before,
+  .tree-view .name[data-name$=".svelte"]::before,
+  .tree-view .name[data-name$=".astro"]::before,
+  .tree-view .name[data-name$=".dart"]::before,
+  .tree-view .name[data-name$=".lua"]::before,
+  .tree-view .name[data-name$=".r"]::before,
+  .tree-view .name[data-name$=".proto"]::before,
+  .tree-view .name[data-name$=".graphql"]::before,
+  .tree-view .name[data-name$=".gql"]::before,
+  .tree-view .name[data-name$=".clj"]::before,
+  .tree-view .name[data-name$=".cljs"]::before,
+  .tree-view .name[data-name$=".ex"]::before,
+  .tree-view .name[data-name$=".exs"]::before,
+  .tree-view .name[data-name$=".hs"]::before,
+  .tree-view .name[data-name$=".elm"]::before,
+  .tree-view .name[data-name$=".jl"]::before,
+  .tree-view .name[data-name$=".erl"]::before,
+  .tree-view .name[data-name$=".hrl"]::before,
+  .tree-view .name[data-name$=".html"]::before,
+  .tree-view .name[data-name$=".htm"]::before,
+  .tree-view .name[data-name$=".css"]::before,
+  .tree-view .name[data-name$=".scss"]::before,
+  .tree-view .name[data-name$=".less"]::before,
+  .tree-view .name[data-name$=".sass"]::before {
+    color: @code;
+  }
+
+  // Config — tools, runtimes, and build configuration
+  .tree-view .name[data-name$=".json"]::before,
+  .tree-view .name[data-name$=".jsonc"]::before,
+  .tree-view .name[data-name$=".json5"]::before,
+  .tree-view .name[data-name$=".yaml"]::before,
+  .tree-view .name[data-name$=".yml"]::before,
+  .tree-view .name[data-name$=".toml"]::before,
+  .tree-view .name[data-name$=".ini"]::before,
+  .tree-view .name[data-name$=".cfg"]::before,
+  .tree-view .name[data-name$=".conf"]::before,
+  .tree-view .name[data-name$=".tf"]::before,
+  .tree-view .name[data-name$=".tfvars"]::before,
+  .tree-view .name[data-name^=".env"]::before,
+  .tree-view .name[data-name="package.json"]::before,
+  .tree-view .name[data-name="Dockerfile"]::before,
+  .tree-view .name[data-name="dockerfile"]::before,
+  .tree-view .name[data-name="cargo.toml"]::before,
+  .tree-view .name[data-name=".prettierrc"]::before,
+  .tree-view .name[data-name=".eslintrc"]::before,
+  .tree-view .name[data-name=".babelrc"]::before,
+  .tree-view .name[data-name=".editorconfig"]::before,
+  .tree-view .name[data-name=".nvmrc"]::before,
+  .tree-view .name[data-name=".npmrc"]::before,
+  .tree-view .name[data-name=".dockerignore"]::before {
+    color: @config;
+  }
+
+  // Data — structured data, databases, and interchange formats
+  .tree-view .name[data-name$=".csv"]::before,
+  .tree-view .name[data-name$=".tsv"]::before,
+  .tree-view .name[data-name$=".sql"]::before,
+  .tree-view .name[data-name$=".xml"]::before {
+    color: @data;
+  }
+
+  // Graphics — images, vector, and media
+  .tree-view .name[data-name$=".svg"]::before,
+  .tree-view .name[data-name$=".png"]::before,
+  .tree-view .name[data-name$=".jpg"]::before,
+  .tree-view .name[data-name$=".jpeg"]::before,
+  .tree-view .name[data-name$=".gif"]::before,
+  .tree-view .name[data-name$=".webp"]::before,
+  .tree-view .name[data-name$=".ico"]::before,
+  .tree-view .name[data-name$=".tif"]::before,
+  .tree-view .name[data-name$=".tiff"]::before,
+  .tree-view .name[data-name$=".bmp"]::before,
+  .tree-view .name[data-name$=".psd"]::before,
+  .tree-view .name[data-name$=".ai"]::before,
+  .tree-view .name[data-name$=".sketch"]::before,
+  .tree-view .name[data-name$=".fig"]::before,
+  .tree-view .name[data-name$=".mp4"]::before,
+  .tree-view .name[data-name$=".mov"]::before,
+  .tree-view .name[data-name$=".avi"]::before,
+  .tree-view .name[data-name$=".webm"]::before {
+    color: @graphics;
+  }
+
+  // URL — unique accent color, not shared with any other category
+  .tree-view .name[data-name$=".url"]::before {
+    color: @url;
+  }
+
+  // Gray — docs, plain text, lock files, git files, build artifacts
+  .tree-view .name[data-name$=".txt"]::before,
+  .tree-view .name[data-name$=".rst"]::before,
+  .tree-view .name[data-name$=".adoc"]::before,
+  .tree-view .name[data-name$=".md"]::before,
+  .tree-view .name[data-name$=".markdown"]::before,
+  .tree-view .name[data-name$=".lock"]::before,
+  .tree-view .name[data-name$=".log"]::before,
+  .tree-view .name[data-name$=".patch"]::before,
+  .tree-view .name[data-name$=".diff"]::before,
+  .tree-view .name[data-name="yarn.lock"]::before,
+  .tree-view .name[data-name="package-lock.json"]::before,
+  .tree-view .name[data-name="cargo.lock"]::before,
+  .tree-view .name[data-name=".gitignore"]::before,
+  .tree-view .name[data-name=".gitattributes"]::before,
+  .tree-view .name[data-name=".gitmodules"]::before,
+  .tree-view .name[data-name="Makefile"]::before,
+  .tree-view .name[data-name="makefile"]::before,
+  .tree-view .name[data-name="LICENSE"]::before,
+  .tree-view .name[data-name="licence"]::before,
+  .tree-view .name[data-name="CHANGELOG"]::before,
+  .tree-view .name[data-name="CONTRIBUTING"]::before {
+    color: @gray;
+  }
+}
+
+// Dark theme
+.theme-tranquil-theme-dark {
+  .icon-colors(
+    #78A4FF,  // code
+    #F2C86B,  // config
+    #64D1C8,  // data
+    #F28AC3,  // graphics
+    #F3A15B,  // url
+    #A7B0BD   // gray
+  );
+}
+
+// Light theme
+.theme-tranquil-theme-light {
+  .icon-colors(
+    #155DFF,  // code
+    #D69E2E,  // config
+    #319795,  // data
+    #D53F8C,  // graphics
+    #D9730D,  // url
+    #718096   // gray
+  );
+}
+
+// Globe glyph-specific vertical alignment
 .tree-view .name[data-name$=".url"]::before {
-  color: @text-color-info;
   vertical-align: middle;
   position: relative;
   top: -1px;
