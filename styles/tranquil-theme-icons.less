@@ -208,3 +208,58 @@
   position: relative;
   top: -1px;
 }
+
+// ── Codicon glyphs for tree-view icons ──────────────────────────────────────
+// Standardize the tree's glyphs on VS Code's codicons (see styles/codicon.less
+// for the @font-face + full set). We keep returning the octicon class names from
+// the file-icons service (files) and tree-view keeps its default folder classes,
+// then override each class's ::before here to swap the octicon glyph for the
+// matching codicon. Scoped to `.tree-view`, so nothing else changes; the
+// per-extension colors above key off [data-name] and are unaffected. The octicon
+// rule (`.icon-x::before`, specificity 0,1,1) sets font-size:16px — we only raise
+// specificity (0,3,1) to swap font-family + content, so the size is preserved.
+.tranquil-codicon(@cls, @code) {
+  .tree-view .name.@{cls}::before {
+    font-family: "codicon";
+    font-weight: normal;
+    font-style: normal;
+    content: @code;
+  }
+}
+
+// Files (glyphs returned by our service + tree-view's default fallbacks)
+.tranquil-codicon(~"icon-file-code",   "\eae9");
+.tranquil-codicon(~"icon-ruby",        "\eb48");
+.tranquil-codicon(~"icon-terminal",    "\ea85");
+.tranquil-codicon(~"icon-paintcan",    "\eb2a");
+.tranquil-codicon(~"icon-markdown",    "\eb1d");
+.tranquil-codicon(~"icon-code",        "\eac4");
+.tranquil-codicon(~"icon-settings",    "\eaf8"); // gear
+.tranquil-codicon(~"icon-database",    "\eace");
+.tranquil-codicon(~"icon-lock",        "\ea75");
+.tranquil-codicon(~"icon-book",        "\eaa4");
+.tranquil-codicon(~"icon-law",         "\eb12");
+.tranquil-codicon(~"icon-file-text",   "\ea7b"); // plain file
+.tranquil-codicon(~"icon-package",     "\eb29");
+.tranquil-codicon(~"icon-tools",       "\eb6d");
+.tranquil-codicon(~"icon-git-branch",  "\ec6f");
+.tranquil-codicon(~"icon-key",         "\eb11");
+.tranquil-codicon(~"icon-globe",       "\eb01");
+.tranquil-codicon(~"icon-browser",     "\eaae");
+.tranquil-codicon(~"icon-diff",        "\eae1");
+.tranquil-codicon(~"icon-file-symlink-file", "\eaee");
+.tranquil-codicon(~"icon-file-zip",    "\eaef");
+.tranquil-codicon(~"icon-file-media",  "\eaea");
+.tranquil-codicon(~"icon-file-pdf",    "\eaeb");
+.tranquil-codicon(~"icon-file-binary", "\eae8");
+
+// Folders (tree-view's default directory classes)
+.tranquil-codicon(~"icon-file-directory",         "\ea83"); // folder (collapsed)
+.tranquil-codicon(~"icon-file-symlink-directory", "\eaed");
+.tranquil-codicon(~"icon-repo",                   "\ea62");
+.tranquil-codicon(~"icon-file-submodule",         "\eaec");
+
+// Expanded folder → open-folder glyph (tree-view toggles .expanded on the entry)
+.tree-view .directory.entry.expanded > .header > .name.icon-file-directory::before {
+  content: "\eaf7"; // folder-opened
+}
