@@ -1,7 +1,7 @@
 {
   "name": "tranquil-theme-icons",
   "main": "./lib/tranquil-theme-icons",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Custom file type icons and colors for the Tranquil tree-view",
   "repository": "https://github.com/tranquillabs/tranquil-theme-icons",
   "author": { "name": "Tranquil Labs", "url": "https://github.com/tranquillabs" },
