@@ -14,7 +14,3 @@ Provides distinct icons and colors for files in the Tranquil tree view. Uses a s
 | Gray | Infrastructure | `.md` `.lock` `.log` `Makefile` `LICENSE` `.gitignore` |
 
 Colors adapt automatically between dark and light themes.
-
-## Full documentation
-
-See [`docs/tranquil/file-type-icons.md`](https://github.com/tranquillabs/tranquil-client/blob/tranquil/main/docs/tranquil/file-type-icons.md) in `tranquil-client` for the complete file mapping, palette values, and instructions for adding new types.
