@@ -3,7 +3,7 @@
 // LESS parametric mixin — compiled to hardcoded hex values per theme class.
 // Each .icon-colors() call produces a full set of color rules scoped to one theme.
 
-.icon-colors(@code, @config, @data, @graphics, @url, @gray) {
+.icon-colors(@code, @config, @data, @graphics, @url, @gray, @workbook) {
 
   // Code — all programming languages, markup, and stylesheets
   .tree-view .name[data-name$=".ts"]::before,
@@ -152,6 +152,12 @@
   .tree-view .name[data-name="CONTRIBUTING"]::before {
     color: @gray;
   }
+
+  // Workbook — a color of its own. After the gray block: the name also ends in ".md", whose
+  // rule has the same specificity, so the later one wins.
+  .tree-view .name[data-name$=".workbook.md"]::before {
+    color: @workbook;
+  }
 }
 
 // Dark theme
@@ -162,7 +168,8 @@
     #64D1C8,  // data
     #F28AC3,  // graphics
     #F3A15B,  // url
-    #A7B0BD   // gray
+    #A7B0BD,  // gray
+    #B79CFF   // workbook
   );
 }
 
@@ -174,7 +181,8 @@
     #319795,  // data
     #D53F8C,  // graphics
     #D9730D,  // url
-    #718096   // gray
+    #718096,  // gray
+    #805AD5   // workbook
   );
 }
 
@@ -186,7 +194,8 @@
     #64D1C8,  // data
     #F28AC3,  // graphics
     #F3A15B,  // url
-    #A7B0BD   // gray
+    #A7B0BD,  // gray
+    #B79CFF   // workbook
   );
 }
 
@@ -198,7 +207,8 @@
     #319795,  // data
     #D53F8C,  // graphics
     #D9730D,  // url
-    #718096   // gray
+    #718096,  // gray
+    #805AD5   // workbook
   );
 }
 
@@ -252,6 +262,18 @@
 .tranquil-codicon(~"icon-file-media",  "\eaea");
 .tranquil-codicon(~"icon-file-pdf",    "\eaeb");
 .tranquil-codicon(~"icon-file-binary", "\eae8");
+.tranquil-codicon(~"icon-workbook",    "\eab3"); // checklist: a *.workbook.md
+
+// A workbook's tab shows the same checklist as its file. A tab's title takes the class two ways
+// (packages/tabs get-icon-services.js): from the workbook view's own icon name, and for a text
+// editor on the file (Edit mode) from this package, by path. No octicon has this name, so
+// without this rule the tab would show no glyph.
+.tab-bar .tab .title.icon-workbook::before {
+  font-family: "codicon";
+  font-weight: normal;
+  font-style: normal;
+  content: "\eab3";
+}
 
 // Folders (tree-view's default directory classes)
 .tranquil-codicon(~"icon-file-directory",         "\ea83"); // folder (collapsed)
